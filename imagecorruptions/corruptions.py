@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import os
 import numpy as np
 import math
 from PIL import Image
@@ -12,7 +13,6 @@ from io import BytesIO
 import cv2
 from scipy.ndimage import zoom as scizoom
 from scipy.ndimage.interpolation import map_coordinates
-from pkg_resources import resource_filename
 from numba import njit
 
 
@@ -320,12 +320,13 @@ def frost(x, severity=1):
          (0.6, 0.75)][severity - 1]
 
     idx = np.random.randint(5)
-    filename = [resource_filename(__name__, './frost/frost1.png'),
-                resource_filename(__name__, './frost/frost2.png'),
-                resource_filename(__name__, './frost/frost3.png'),
-                resource_filename(__name__, './frost/frost4.jpg'),
-                resource_filename(__name__, './frost/frost5.jpg'),
-                resource_filename(__name__, './frost/frost6.jpg')][idx]
+    frost_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frost')
+    filename = [os.path.join(frost_dir, 'frost1.png'),
+                os.path.join(frost_dir, 'frost2.png'),
+                os.path.join(frost_dir, 'frost3.png'),
+                os.path.join(frost_dir, 'frost4.jpg'),
+                os.path.join(frost_dir, 'frost5.jpg'),
+                os.path.join(frost_dir, 'frost6.jpg')][idx]
     frost = cv2.imread(filename)
     frost_shape = frost.shape
     x_shape = np.array(x).shape
